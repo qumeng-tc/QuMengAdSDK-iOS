@@ -1,6 +1,6 @@
 # 趣盟 iOS-SDK 接入文档
 
-## SDK 最新版本下载：[趣盟 SDK(QuMengAdSDK)](https://docs.qttunion.com/ios_sdk/1.2.0/QuMengAdSDK.zip) | [趣盟 SDK(QMAdSDK)](https://docs.qttunion.com/ios_sdk/1.2.0/QMAdSDK.zip)
+## SDK 最新版本下载：[趣盟 SDK(QuMengAdSDK)](https://docs.qttunion.com/ios_sdk/1.9.4/QuMengAdSDK.zip) | [趣盟 SDK(QMAdSDK)](https://docs.qttunion.com/ios_sdk/1.9.4/QMAdSDK.zip)
 
 >  建议优先使用 QuMengAdSDK
 >  QuMengAdSDK API 前缀使用 "qumeng\_"
@@ -13,15 +13,15 @@
 > 注意⚠️：我们建议您使用 `CocoaPods` 更轻松地管理 Xcode 项目的库依赖项，而不是直接下载并安装 SDK。SDK 的依赖项都在提供的文件中，请注意查收。
 
 	# 推荐使用（避免缩写冲突）
-	pod "QuMengAdSDK", "1.2.0"
-
-	# 或者使用
-	pod "QMAdSDK", "1.2.0"
+	pod "QuMengAdSDK", "1.9.4"
 	
+	# 或者使用
+	pod "QMAdSDK", "1.9.4"
+
 ### 手动部署
 > 下载压缩包，将 QuMengAdSDK.xcframework 或者 QMAdSDK.xcframework 添加项目工程中即可完成手动部署。
 
-	
+
 ### Xcode 配置
 
 Info.plist 中 添加 `Privacy - Tracking Usage Description` 权限
@@ -80,7 +80,7 @@ Info.plist 中加入
 	  	<string>lianjia</string>
 	  	<string>soul</string>
 	</array>
-	
+
 ### SDK 初始化
 
 #### 注意事项 
@@ -104,7 +104,7 @@ Info.plist 中加入
 	// 如果开启需要在 Info.plist 中 添加 `Privacy - Tracking Usage Description` 权限
 	config.isEnablePersonalAds = YES;
 	[QuMengAdSDKManager setupSDKWith:config];
-	
+
 ## 开屏广告
 
 ### 简介
@@ -121,7 +121,7 @@ Info.plist 中加入
 	// _splashAd.adClickToCloseAutomatically = YES
 	_splashAd.delegate = self;
 	[_splashAd loadAdData];
-	
+
 广告物料加载成功后，会回调 `qumeng_splashAdLoadSuccess` 方法，在此处展示开屏广告
 
 	- (void)qumeng_splashAdLoadSuccess:(QuMengSplashAd *)splashAd {
@@ -133,7 +133,7 @@ Info.plist 中加入
 		// view.text = @"欢迎接入趣盟";
 		// [splashAd showSplashViewController:controller winthBottomView:view];
 	}
-	
+
 ### 开屏回调说明
 
 | 方法 | 说明 |
@@ -160,13 +160,13 @@ Info.plist 中加入
 	_intertitialAd.adClickToCloseAutomatically = YES
 	_intertitialAd.delegate = self;
 	[_intertitialAd loadAdData];
-	
+
 广告物料加载成功后，会回调 `qumeng_interstitialAdLoadSuccess` 方法，在此处展示开屏广告
 
 	- (void)qumeng_interstitialAdLoadSuccess:(QuMengInterstitialAd *)interstitialAd {
 		[intertitialAd showInterstitialViewInRootViewController:controller];
 	}
-	
+
 ### 插屏回调说明
 
 | 方法 | 说明 |
@@ -198,13 +198,13 @@ Info.plist 中加入
 	_rewardedVideoAd.adClickToCloseAutomatically = YES
 	_rewardedVideoAd.delegate = self;
 	[_rewardedVideoAd loadAdData];
-	
+
 广告物料加载成功后，会回调 `qumeng_rewardedVideoAdLoadSuccess` 方法，在此处展示开屏广告
 
 	- (void)qumeng_rewardedVideoAdLoadSuccess:(QuMengRewardedVideoAd *)rewardedVideoAd {
 		[rewardedVideoAd showRewardedVideoViewInRootViewController:controller];
 	}
-	
+
 ### 激励视频回调说明
 
 | 方法 | 说明 |
@@ -237,7 +237,7 @@ Info.plist 中加入
 	_feedAd.customSize = CGSizeMake(320, 200);
 	_feedAd.delegate = self;
 	[_feedAd loadAdData];
-	
+
 广告物料加载成功后，会回调 `qumeng_feedAdLoadSuccess` 方法，在此处展示开屏广告
 
 	- (void)qumeng_feedAdLoadSuccess:(QuMengFeedAd *)feedAd {
@@ -249,7 +249,7 @@ Info.plist 中加入
 		frame.size.height = [feedAd handleFeedAdHeight];
 		self.adView.frame = frame;
 	}
-	
+
 ### 信息流回调说明
 
 | 方法 | 说明 |
@@ -281,7 +281,7 @@ Info.plist 中加入
 	_nativeAd = [[QuMengNativeAd alloc] initWithSlot:slotID];
 	_nativeAd.delegate = self;
 	[_nativeAd loadAdData];
-	
+
 广告物料加载成功后，会回调 `qumeng_nativeAdLoadSuccess` 方法，在此处展示开屏广告
 
 	- (void)qumeng_nativeAdLoadSuccess:(QuMengNativeAd *)nativeAd {
@@ -291,7 +291,7 @@ Info.plist 中加入
 		self.relatedView.videoAdView.frame = self.contentView.frame;
 		[nativeAd registerContainer:self.contentView withClickableViews:@[self.actionBtn, self.titleLab]];
 	}
-	
+
 ### 媒体自渲染回调说明
 
 | 方法                                                                      | 说明             |
@@ -356,20 +356,6 @@ Info.plist 中加入
 | 200001 | 代码位不能为空                                   | 检查设置代码位ID是否为空                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | 200002 | 无填充                                           | 命中平台策略导致的无填充，如果开发测试阶段可以联系运营反馈                                                                                                                                                                                                                                                                                                                                                                               |
 | 200003 | 网络错误                                         | 网络链接异常                                                                                                                                                                                                                                                                                                                                                                                                                             |
-
-## SDK版本发布记录
-
-| 版本号 | 日期 | 备注 |
-| ------ | ---------- | --------------------------------------------------------------- |
-| 1.2.0  | 2024.10.30 | 【新增】信息流模版渲染支持自定义尺寸<br>【新增】视频类物料支持事件回调<br>【新增】支持POD远程化<br>【优化】广告链路适配新预算<br>【修复】已知问题                      |
-| 1.1.0  | 2024.10.12 | 【修复】已知问题  <br> 【优化】SDK性能优化                      |
-| 1.0.9  | 2024.09.20 | 【修复】已知问题                                                |
-| 1.0.7  | 2024.09.4  | 【新增】topon适配器<br>【优化】广告交互链路<br>【修复】已知问题 |
-| 1.0.6  | 2024.08.23 | 【修复】已知问题                                                |
-| 1.0.5  | 2024.08.13 | 【优化】适配电商预算<br>【修复】链路上报异常问题                |
-| 1.0.4  | 2024.07.29 | 【优化】广告交互链路<br>【修复】已知问题导致的Crash             |
-| 1.0.3  | 2024.05.29 | 【新增】支持横版应用广告<br>【修复】已知问题导致的崩溃          |
-| 1.0.0  | 2024.02.21 | 【新增】开屏、激励视频、插屏、信息流、自渲染                    |
 
 
 
