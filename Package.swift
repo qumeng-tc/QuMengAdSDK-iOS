@@ -11,7 +11,7 @@ let package = Package(
         .binaryTarget(
             name: "QuMengAdSDK",
             url: "https://docs.qttunion.com/ios_sdk/1.9.4.1/pods/QuMengAdSDK.zip",
-            checksum: "05d82b356fbbae4dbfc71995c0783b5961192d24ca51a6dc79829b8c1d19ef47"
+            checksum: "eedde45ee843fbf0d8521206c8037c9d54079dec856061c81c868d41e632f4c8"
         )
     ]
 )
